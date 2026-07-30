@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap | Skill Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8fafc;
+            color: #172033;
+            min-height: 100vh;
+        }
+
+        .page-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 8%;
+        }
+
+        .breadcrumb {
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: #4f46e5;
+        }
+
+        .breadcrumb a {
+            color: #4f46e5;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(79, 70, 229, 0.08);
+            border: 1px solid #e5e7eb;
+        }
+
+        .skill-card h1 {
+            font-size: 44px;
+            margin-bottom: 20px;
+        }
+
+        .skill-card p.description {
+            color: #4f576e;
+            line-height: 1.8;
+            font-size: 18px;
+            margin-bottom: 24px;
+        }
+
+        .skill-card p.details {
+            color: #667085;
+            line-height: 1.75;
+            font-size: 16px;
+        }
+
+        .skill-card ul {
+            margin-top: 20px;
+            list-style: disc inside;
+            color: #334155;
+        }
+
+        .skill-card ul li {
+            margin-bottom: 10px;
+        }
+
+        .not-found {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .not-found h2 {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .not-found p {
+            color: #667085;
+            margin-bottom: 25px;
+        }
+
+        .primary-btn {
+            padding: 13px 24px;
+            border-radius: 10px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            .page-wrapper {
+                padding: 40px 6%;
+            }
+
+            .skill-card {
+                padding: 30px;
+            }
+
+            .skill-card h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <div class="breadcrumb">
+            <a href="index.html">← Back to home</a>
+        </div>
+
+        <div class="skill-card" id="skillCard">
+            <h1 id="skillTitle">Skill Details</h1>
+            <p class="description" id="skillDescription">
+                Select a skill from the home page to view details and learn how SkillSwap can help you grow.
+            </p>
+            <p class="details" id="skillDetails"></p>
+        </div>
+    </div>
+
+    <script>
+        const skills = {
+            python: {
+                title: 'Python',
+                description: 'Python is one of the most versatile and beginner-friendly programming languages. Learn web development, data analysis, automation, and scripting with a community of supportive mentors.',
+                details: [
+                    'Build interactive applications with Flask and Django.',
+                    'Analyze data using pandas and NumPy.',
+                    'Automate tasks, write scripts, and explore machine learning.',
+                ],
+            },
+            uiux: {
+                title: 'UI/UX Design',
+                description: 'UI/UX Design is about crafting intuitive user experiences and visually compelling interfaces. Learn design thinking, wireframing, and prototyping to create products people love.',
+                details: [
+                    'Master user research and usability testing.',
+                    'Create wireframes, mockups, and clickable prototypes.',
+                    'Design accessible interfaces with strong visual hierarchy.',
+                ],
+            },
+            datascience: {
+                title: 'Data Science',
+                description: 'Data Science helps you turn raw data into actionable insights. Learn statistics, visualization, and predictive modeling to support smarter decisions.',
+                details: [
+                    'Work with datasets, clean data, and visualize results.',
+                    'Learn machine learning fundamentals and model evaluation.',
+                    'Use Python tools like pandas, matplotlib, and scikit-learn.',
+                ],
+            },
+            webdev: {
+                title: 'Web Development',
+                description: 'Web Development empowers you to build modern websites and web apps. Learn front-end and back-end skills to launch responsive, user-friendly online experiences.',
+                details: [
+                    'Develop responsive layouts with HTML, CSS, and JavaScript.',
+                    'Build dynamic back-end services and APIs.',
+                    'Deploy web applications and optimize performance.',
+                ],
+            },
+            appdev: {
+                title: 'App Development',
+                description: 'App Development helps you create mobile and desktop applications. Learn frameworks, UI patterns, and deployment strategies to bring your app ideas to life.',
+                details: [
+                    'Design user-friendly mobile interfaces.',
+                    'Learn cross-platform development with popular tools.',
+                    'Publish apps to app stores and maintain updates.',
+                ],
+            },
+            photography: {
+                title: 'Photography',
+                description: 'Photography is the art of capturing moments with purpose and style. Learn composition, lighting, and editing to tell better visual stories.',
+                details: [
+                    'Understand exposure, framing, and camera settings.',
+                    'Practice portrait, landscape, and product photography.',
+                    'Edit photos to polish your creative vision.',
+                ],
+            },
+            sql: {
+                title: 'SQL',
+                description: 'SQL is the language for working with databases. Learn how to query, filter, and organize data so you can power applications and analyze information efficiently.',
+                details: [
+                    'Create queries with SELECT, JOIN, GROUP BY, and more.',
+                    'Design relational databases and manage data integrity.',
+                    'Use SQL for reporting, analytics, and application back-ends.',
+                ],
+            },
+            ml: {
+                title: 'Machine Learning',
+                description: 'Machine Learning teaches computers to learn from data. Learn algorithms, model building, and evaluation to create intelligent systems and predictive models.',
+                details: [
+                    'Explore supervised and unsupervised learning techniques.',
+                    'Build and evaluate models using Python.',
+                    'Apply ML to real-world problems like classification and prediction.',
+                ],
+            },
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const key = params.get('skill');
+
+        if (key && skills[key]) {
+            const skill = skills[key];
+            document.getElementById('skillTitle').innerText = skill.title;
+            document.getElementById('skillDescription').innerText = skill.description;
+            document.getElementById('skillDetails').innerHTML = '<strong>Learnings:</strong><ul>' + skill.details.map(item => '<li>' + item + '</li>').join('') + '</ul>';
+        } else if (key) {
+            document.getElementById('skillCard').innerHTML = '<div class="not-found"><h2>Skill Not Found</h2><p>We could not find the skill you selected. Please return to the home page and choose another option.</p><a href="index.html" class="primary-btn">Back to Home</a></div>';
+        }
+    </script>
+</body>
+</html>
